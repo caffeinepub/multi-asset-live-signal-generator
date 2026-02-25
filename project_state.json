@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A full-stack web trading dashboard ('Pure 369 Trading Dashboard') that replicates the DampedOscillatorEA v8 MQL5 logic in a React/Motoko web app. Features include: Internet Identity authentication, live 369 signal engine (DFT oscillator with phase/amplitude/zone computation), candlestick chart with Zone 3/6/9 overlays and EMA-200, simulated position tracker with risk-based lot sizing, signal log, drawdown monitor, and a settings panel. Price data sourced from Twelve Data API (forex + XAUUSD).",
+  "architectural_notes": [
+    "369 zone logic: Zone 3 (phase 0.000–0.333) = entry, Zone 6 (0.333–0.667) = hold/trail 70%, Zone 9 (0.667–1.000) = exit/trail 40%; sell side mirrored by +0.5 phase offset",
+    "Oscillator uses DFT (cosine/sine projections over half cycle length) to extract phase and ATR-normalized amplitude from price returns",
+    "Trailing stop distance is governed entirely by current 369 zone: full trail in zone 3, 70% in zone 6, 40% in zone 9",
+    "Pip calculation handles 5-digit forex (×10), 3-digit forex (×10), and 2-digit gold/XAUUSD (×10) symbols",
+    "Price data sourced from Twelve Data REST API; supports forex pairs and XAUUSD",
+    "XAUUSD-only mode: fix Twelve Data API call to use correct XAUUSD symbol format, remove mock/stale fallback data, ensure live accurate gold price is fetched and displayed"
+  ],
+  "known_issues": [
+    "XAUUSD price showing stale/incorrect data — Twelve Data API call needs symbol format fix and removal of fallback mock data"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-so-users-can-log-in-and-have-their-settings-and-watchlist-persisted-across-sessions-show-a-login-prompt-screen-for-unauthenticated-users-and-a-logout-option-in-the-header-when-authenticated",
+      "title": "Implement Internet Identity authentication so users can log in and have their settings and watchlist persisted across sessions. Show a login prompt screen for unauthenticated users and a logout option in the header when authenticated.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-candlestick-price-chart-on-the-frontend-overlaid-with-zone-3-6-9-region-highlights-and-an-ema-200-trend-line-each-candle-should-be-colour-coded-green-red-zone-regions-should-be-visually-distinct-e-g-green-tint-for-zone-3-yellow-for-zone-6-red-for-zone-9",
+      "title": "Build a candlestick price chart on the frontend overlaid with Zone 3/6/9 region highlights and an EMA-200 trend line. Each candle should be colour-coded (green/red). Zone regions should be visually distinct (e.g., green tint for Zone 3, yellow for Zone 6, red for Zone 9).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-simulated-position-tracker-that-opens-buy-sell-positions-based-on-zone-3-signals-display-each-open-position-with-direction-entry-price-stop-loss-take-profit-current-trailing-stop-state-zone-6-70-trail-zone-9-40-trail-unrealised-pnl-and-lot-size-calculated-from-configurable-risk-percentage-positions-close-automatically-on-zone-9-with-declining-amplitude-or-on-max-drawdown-breach-10-equity",
+      "title": "Implement a Simulated Position Tracker that opens BUY/SELL positions based on Zone 3 signals. Display each open position with: direction, entry price, stop-loss, take-profit, current trailing stop state (Zone 6 = 70% trail, Zone 9 = 40% trail), unrealised PnL, and lot size calculated from configurable risk percentage. Positions close automatically on Zone 9 with declining amplitude or on max drawdown breach (10% equity).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-signal-log-panel-that-records-every-buy-sell-and-exit-event-with-timestamp-symbol-direction-phase-value-normamp-value-zone-and-entry-exit-price-display-as-a-scrollable-timestamped-table-newest-entries-at-the-top",
+      "title": "Add a Signal Log panel that records every BUY, SELL, and EXIT event with: timestamp, symbol, direction, phase value, normAmp value, zone, and entry/exit price. Display as a scrollable timestamped table, newest entries at the top.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-drawdown-monitor-panel-displaying-an-equity-curve-chart-current-balance-peak-balance-and-a-max-drawdown-percentage-gauge-update-the-equity-curve-on-each-simulated-trade-close",
+      "title": "Add a Drawdown Monitor panel displaying an equity curve chart, current balance, peak balance, and a max drawdown percentage gauge. Update the equity curve on each simulated trade close.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-settings-panel-that-allows-authenticated-users-to-configure-and-save-all-ea-parameters-cyclelength-lookback-atr-period-trend-ema-period-risk-sl-pips-tp-pips-amplitude-threshold-normamp-min-max-drawdown-and-active-symbol-watchlist-settings-must-be-persisted-per-user-in-the-backend",
+      "title": "Add a Settings Panel that allows authenticated users to configure and save all EA parameters: CycleLength, Lookback, ATR Period, Trend EMA period, Risk %, SL pips, TP pips, amplitude threshold (normAmp min), max drawdown %, and active symbol/watchlist. Settings must be persisted per user in the backend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-dark-professional-trading-terminal-visual-theme-throughout-the-dashboard-use-a-dark-charcoal-near-black-background-amber-gold-accent-colours-for-zone-3-highlights-and-key-metrics-and-monospace-or-semi-monospace-typography-for-price-numeric-data-layout-should-be-a-multi-panel-grid-resembling-a-trading-workstation",
+      "title": "Apply a dark, professional trading terminal visual theme throughout the dashboard. Use a dark charcoal/near-black background, amber/gold accent colours for Zone 3 highlights and key metrics, and monospace or semi-monospace typography for price/numeric data. Layout should be a multi-panel grid resembling a trading workstation.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-twelve-data-api-integration-in-the-frontend-dashboard-to-correctly-fetch-live-ohlcv-price-data-for-xauusd-only-ensure-the-symbol-parameter-is-passed-as-xau-usd-or-the-exact-format-twelve-data-requires-for-spot-gold-remove-any-fallback-mock-stale-data-that-may-override-the-live-feed-and-handle-api-errors-gracefully-by-displaying-an-error-state-rather-than-showing-incorrect-cached-values-the-displayed-gold-price-must-reflect-the-current-live-market-price-returned-by-the-api",
+      "title": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Internet Identity authentication for saving settings and watchlist",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Live 369 signal engine: DFT oscillator computing phase, amplitude, and zone (3/6/9) matching EA logic",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Candlestick price chart with Zone 3/6/9 overlays and EMA-200 trend line",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Simulated position tracker with risk-based lot sizing, SL/TP display, and trailing stop state per zone",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Signal log with timestamped BUY/SELL/EXIT events showing phase, normAmp, and zone",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Drawdown monitor with equity curve, peak balance tracking, and max drawdown gauge",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Settings panel for all EA parameters (CycleLength, ATR, risk %, SL/TP pips, amp threshold, trend EMA, etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Twelve Data API integration for live OHLCV price data (forex + XAUUSD)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement a DFT-based 369 Signal Engine in the backend that computes cycle phase, amplitude, and zone (3/6/9) from OHLCV candle data using the same discrete Fourier cosine/sine projection logic as the DampedOscillatorEA v8. Zone 3 = phase 0.000–0.333 (entry), Zone 6 = 0.333–0.667 (hold/trail at 70%), Zone 9 = 0.667–1.000 (tighten trail to 40%, exit if amplitude dropping). Sell entries use phase mirrored by +0.5.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Fetch live OHLCV price data from the Twelve Data REST API (https://api.twelvedata.com/time_series) via HTTP outcalls in the backend. Support forex pairs and XAUUSD. Store the last N candles (configurable, default 200) per symbol for oscillator computation.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pure 369 Trading Dashboard",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

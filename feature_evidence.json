@@ -1,0 +1,25 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-twelve-data-api-integration-in-the-frontend-dashboard-to-correctly-fetch-live-ohlcv-price-data-for-xauusd-only-ensure-the-symbol-parameter-is-passed-as-xau-usd-or-the-exact-format-twelve-data-requires-for-spot-gold-remove-any-fallback-mock-stale-data-that-may-override-the-live-feed-and-handle-api-errors-gracefully-by-displaying-an-error-state-rather-than-showing-incorrect-cached-values-the-displayed-gold-price-must-reflect-the-current-live-market-price-returned-by-the-api",
+      "featureTitle": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+      "files": [
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "authorization@3.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

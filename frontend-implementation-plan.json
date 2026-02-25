@@ -1,0 +1,25 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix XAUUSD live price fetch from Twelve Data API",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "summary": "Fix the Twelve Data API integration to correctly fetch live OHLCV price data for XAUUSD, ensure correct symbol format ('XAU/USD'), remove fallback mock/stale data, and display API errors gracefully",
+      "acceptanceCriteria": [
+        "The dashboard fetches live price data exclusively for XAUUSD from the Twelve Data API endpoint (https://api.twelvedata.com/time_series)",
+        "The symbol format used in the API request is correct for gold (e.g., 'XAU/USD') so the API returns valid data",
+        "No mock, hardcoded, or stale fallback price values are used when the API is reachable",
+        "If the API call fails, an explicit error state is shown in the price/chart panel rather than displaying incorrect data",
+        "The live XAUUSD price displayed matches the current market price returned by the Twelve Data API"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Fix the Twelve Data API integration for XAUUSD price fetching: (1) Correct the symbol parameter to 'XAU/USD' (or the exact format Twelve Data requires for spot gold) in the API request URL, (2) Remove any fallback mock data, hardcoded values, or stale cache logic that overrides live API responses, (3) Add proper error state handling to display an explicit error message when the API call fails rather than showing incorrect cached values, (4) Ensure the live price displayed in the dashboard reflects the current market price returned by the API, (5) Verify that only XAUUSD is targeted and other symbol logic remains unchanged"
+        }
+      ]
+    }
+  ]
+}

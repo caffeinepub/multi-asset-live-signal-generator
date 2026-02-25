@@ -1,0 +1,22 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T02:52:52.353Z",
+  "summary": "The diff implements REQ-10 by fixing the Twelve Data API integration for XAUUSD. Key evidence includes: the useQueries.ts hook uses the correct 'XAU/USD' symbol format, a structured OHLCVError is thrown instead of synthetic fallback data, and Dashboard.tsx renders a PriceErrorPanel on API failures instead of showing stale/mock data. All acceptance criteria appear to be addressed.",
+  "missing_requirements": [],
+  "hallucinated_features": [],
+  "confidence": 0.88,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/CandlestickChart.tsx",
+    "frontend/src/components/DrawdownMonitor.tsx",
+    "frontend/src/components/PositionCard.tsx",
+    "frontend/src/components/PositionTracker.tsx",
+    "frontend/src/components/SettingsPanel.tsx",
+    "frontend/src/components/SignalLogTable.tsx",
+    "frontend/src/components/ZoneIndicator.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/Dashboard.tsx",
+    "project_state.json"
+  ]
+}

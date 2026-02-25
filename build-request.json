@@ -1,0 +1,45 @@
+{
+  "kind": "build_request",
+  "title": "Fix XAUUSD live price fetch from Twelve Data API",
+  "projectName": "Pure 369 Trading Dashboard",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8",
+          "msg-10"
+        ],
+        "quotes": [
+          "JUST FIX ACCTUAL GOLD API AND STICK TO XAUUSD ONLY",
+          "fixing the XAUUSD live price fetch from Twelve Data API right now",
+          "XAUUSD price showing stale/incorrect data — Twelve Data API call needs symbol format fix and removal of fallback mock data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The dashboard fetches live price data exclusively for XAUUSD from the Twelve Data API endpoint (https://api.twelvedata.com/time_series)",
+        "The symbol format used in the API request is correct for gold (e.g., 'XAU/USD') so the API returns valid data",
+        "No mock, hardcoded, or stale fallback price values are used when the API is reachable",
+        "If the API call fails, an explicit error state is shown in the price/chart panel rather than displaying incorrect data",
+        "The live XAUUSD price displayed matches the current market price returned by the Twelve Data API"
+      ]
+    }
+  ],
+  "constraints": [
+    "Only XAUUSD symbol should be targeted by this fix — do not alter price fetching logic for other symbols",
+    "Do not change backend schema or Motoko actor logic"
+  ],
+  "nonGoals": [
+    "Adding support for new symbols or forex pairs",
+    "Redesigning the dashboard layout or visual theme",
+    "Changing authentication or settings persistence logic"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
