@@ -1,42 +1,41 @@
 {
   "kind": "build_request",
-  "title": "Fix XAUUSD live price fetch from Twelve Data API",
-  "projectName": "Pure 369 Trading Dashboard",
-  "priority": "high",
+  "title": "Update default EA parameters: Cycle Length, Lookback, Amplitude Threshold",
+  "projectName": "Pure 369 Dashboard",
+  "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-10",
-      "text": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+      "id": "REQ-11",
+      "text": "Update the default EA parameter values in the Settings Panel and any hardcoded references in the DFT oscillator/signal engine logic: set Cycle Length to 56, Lookback to 353, and Amplitude Threshold (normAmp min) to 0.15. These defaults must apply both to the initial settings state in the frontend (useQueries.ts DEFAULT_SETTINGS or equivalent) and to any signal computation logic in Dashboard.tsx that reads these values.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-6",
-          "msg-8",
-          "msg-10"
+          "msg-recent-user-params"
         ],
         "quotes": [
-          "JUST FIX ACCTUAL GOLD API AND STICK TO XAUUSD ONLY",
-          "fixing the XAUUSD live price fetch from Twelve Data API right now",
-          "XAUUSD price showing stale/incorrect data — Twelve Data API call needs symbol format fix and removal of fallback mock data"
+          "Set Cycle Length → 56",
+          "Set Lookback → 353",
+          "Amplitude Threshold → 0.15 (currently 0.3 — too high, blocking signals)"
         ]
       },
       "acceptanceCriteria": [
-        "The dashboard fetches live price data exclusively for XAUUSD from the Twelve Data API endpoint (https://api.twelvedata.com/time_series)",
-        "The symbol format used in the API request is correct for gold (e.g., 'XAU/USD') so the API returns valid data",
-        "No mock, hardcoded, or stale fallback price values are used when the API is reachable",
-        "If the API call fails, an explicit error state is shown in the price/chart panel rather than displaying incorrect data",
-        "The live XAUUSD price displayed matches the current market price returned by the Twelve Data API"
+        "Default Cycle Length is 56 in the settings default object",
+        "Default Lookback is 353 in the settings default object",
+        "Default Amplitude Threshold (normAmp min) is 0.15 in the settings default object",
+        "Any hardcoded fallback values for these three parameters in Dashboard.tsx or signal engine code are updated to match",
+        "Settings Panel displays these new defaults when a user has not previously saved custom values",
+        "DFT oscillator signal computation uses the updated defaults, resulting in more signals passing the amplitude threshold compared to the previous 0.3 value"
       ]
     }
   ],
   "constraints": [
-    "Only XAUUSD symbol should be targeted by this fix — do not alter price fetching logic for other symbols",
-    "Do not change backend schema or Motoko actor logic"
+    "Do not change any other EA parameter defaults (ATR Period, Risk %, SL pips, TP pips, Trend EMA, max drawdown, etc.)",
+    "Do not modify immutable frontend paths: useInternetIdentity.ts, useActor.ts, main.tsx, or components/ui"
   ],
   "nonGoals": [
-    "Adding support for new symbols or forex pairs",
-    "Redesigning the dashboard layout or visual theme",
-    "Changing authentication or settings persistence logic"
+    "Adding new settings fields or UI elements",
+    "Changing backend Motoko logic",
+    "Modifying the Twelve Data API integration"
   ],
   "imageRequirements": {
     "required": [],

@@ -151,9 +151,9 @@ export default function SettingsPanel({ settings, onSave, isSaving }: SettingsPa
           Oscillator
         </h4>
         <div className="grid grid-cols-2 gap-3">
-          {numField('cycleLength', 'Cycle Length', 10, 200, 1, 'Default: 20')}
-          {numField('lookback', 'Lookback Bars', 20, 500, 1, 'Default: 40')}
-          {numField('amplitudeThreshold', 'Amplitude Threshold', 0.01, 2.0, 0.01, 'Min normAmp to trade (default: 0.30)')}
+          {numField('cycleLength', 'Cycle Length', 10, 200, 1, 'Default: 56')}
+          {numField('lookback', 'Lookback Bars', 20, 500, 1, 'Default: 353')}
+          {numField('amplitudeThreshold', 'Amplitude Threshold', 0.01, 2.0, 0.01, 'Min normAmp to trade (default: 0.15)')}
         </div>
       </div>
 

@@ -79,9 +79,9 @@ export interface DashboardSettings {
 // ─── Default Settings ─────────────────────────────────────────────────────────
 
 export const DEFAULT_SETTINGS: DashboardSettings = {
-  cycleLength: 20,
-  lookback: 40,
-  amplitudeThreshold: 0.3,
+  cycleLength: 56,
+  lookback: 353,
+  amplitudeThreshold: 0.15,
   riskPercentage: 1.0,
   stopLossPct: 1.5,
   takeProfitPct: 3.0,

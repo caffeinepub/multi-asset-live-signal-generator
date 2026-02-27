@@ -2,10 +2,11 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-fix-the-twelve-data-api-integration-in-the-frontend-dashboard-to-correctly-fetch-live-ohlcv-price-data-for-xauusd-only-ensure-the-symbol-parameter-is-passed-as-xau-usd-or-the-exact-format-twelve-data-requires-for-spot-gold-remove-any-fallback-mock-stale-data-that-may-override-the-live-feed-and-handle-api-errors-gracefully-by-displaying-an-error-state-rather-than-showing-incorrect-cached-values-the-displayed-gold-price-must-reflect-the-current-live-market-price-returned-by-the-api",
-      "featureTitle": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+      "featureId": "feature-update-the-default-ea-parameter-values-in-the-settings-panel-and-any-hardcoded-references-in-the-dft-oscillator-signal-engine-logic-set-cycle-length-to-56-lookback-to-353-and-amplitude-threshold-normamp-min-to-0-15-these-defaults-must-apply-both-to-the-initial-settings-state-in-the-frontend-usequeries-ts-default-settings-or-equivalent-and-to-any-signal-computation-logic-in-dashboard-tsx-that-reads-these-values",
+      "featureTitle": "Update the default EA parameter values in the Settings Panel and any hardcoded references in the DFT oscillator/signal engine logic: set Cycle Length to 56, Lookback to 353, and Amplitude Threshold (normAmp min) to 0.15. These defaults must apply both to the initial settings state in the frontend (useQueries.ts DEFAULT_SETTINGS or equivalent) and to any signal computation logic in Dashboard.tsx that reads these values.",
       "files": [
-        "frontend/src/pages/Dashboard.tsx"
+        "frontend/src/components/SettingsPanel.tsx",
+        "frontend/src/hooks/useQueries.ts"
       ],
       "components": [
         "authorization@3.0.0",
@@ -17,7 +18,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-10"
+        "REQ-11"
       ],
       "confidence": "high"
     }

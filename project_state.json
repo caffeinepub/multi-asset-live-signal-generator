@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
+  "projectStateVersion": 7,
   "summary": "A full-stack web trading dashboard ('Pure 369 Trading Dashboard') that replicates the DampedOscillatorEA v8 MQL5 logic in a React/Motoko web app. Features include: Internet Identity authentication, live 369 signal engine (DFT oscillator with phase/amplitude/zone computation), candlestick chart with Zone 3/6/9 overlays and EMA-200, simulated position tracker with risk-based lot sizing, signal log, drawdown monitor, and a settings panel. Price data sourced from Twelve Data API (forex + XAUUSD).",
   "architectural_notes": [
     "369 zone logic: Zone 3 (phase 0.000–0.333) = entry, Zone 6 (0.333–0.667) = hold/trail 70%, Zone 9 (0.667–1.000) = exit/trail 40%; sell side mirrored by +0.5 phase offset",
@@ -13,7 +13,7 @@
   "known_issues": [
     "XAUUSD price showing stale/incorrect data — Twelve Data API call needs symbol format fix and removal of fallback mock data"
   ],
-  "isFixRequest": true,
+  "isFixRequest": false,
   "existing_features": [
     {
       "id": "feature-implement-internet-identity-authentication-so-users-can-log-in-and-have-their-settings-and-watchlist-persisted-across-sessions-show-a-login-prompt-screen-for-unauthenticated-users-and-a-logout-option-in-the-header-when-authenticated",
@@ -76,6 +76,14 @@
       "title": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
       "reqIds": [
         "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-default-ea-parameter-values-in-the-settings-panel-and-any-hardcoded-references-in-the-dft-oscillator-signal-engine-logic-set-cycle-length-to-56-lookback-to-353-and-amplitude-threshold-normamp-min-to-0-15-these-defaults-must-apply-both-to-the-initial-settings-state-in-the-frontend-usequeries-ts-default-settings-or-equivalent-and-to-any-signal-computation-logic-in-dashboard-tsx-that-reads-these-values",
+      "title": "Update the default EA parameter values in the Settings Panel and any hardcoded references in the DFT oscillator/signal engine logic: set Cycle Length to 56, Lookback to 353, and Amplitude Threshold (normAmp min) to 0.15. These defaults must apply both to the initial settings state in the frontend (useQueries.ts DEFAULT_SETTINGS or equivalent) and to any signal computation logic in Dashboard.tsx that reads these values.",
+      "reqIds": [
+        "REQ-11"
       ],
       "version": 1
     }
@@ -143,6 +151,12 @@
       "reqIds": [
         "REQ-3"
       ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Update default EA parameters: Cycle Length → 56, Lookback → 353, Amplitude Threshold (normAmp min) → 0.15",
+      "reqIds": [],
       "status": "pending"
     }
   ],

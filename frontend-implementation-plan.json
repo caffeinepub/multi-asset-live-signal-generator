@@ -1,23 +1,34 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Fix XAUUSD live price fetch from Twelve Data API",
+  "title": "Update default EA parameters: Cycle Length, Lookback, Amplitude Threshold",
   "requirements": [
     {
-      "id": "REQ-10",
-      "summary": "Fix the Twelve Data API integration to correctly fetch live OHLCV price data for XAUUSD, ensure correct symbol format ('XAU/USD'), remove fallback mock/stale data, and display API errors gracefully",
+      "id": "REQ-11",
+      "summary": "Update default EA parameter values (Cycle Length to 56, Lookback to 353, Amplitude Threshold to 0.15) in the Settings Panel defaults and any hardcoded references in the DFT oscillator/signal engine logic",
       "acceptanceCriteria": [
-        "The dashboard fetches live price data exclusively for XAUUSD from the Twelve Data API endpoint (https://api.twelvedata.com/time_series)",
-        "The symbol format used in the API request is correct for gold (e.g., 'XAU/USD') so the API returns valid data",
-        "No mock, hardcoded, or stale fallback price values are used when the API is reachable",
-        "If the API call fails, an explicit error state is shown in the price/chart panel rather than displaying incorrect data",
-        "The live XAUUSD price displayed matches the current market price returned by the Twelve Data API"
+        "Default Cycle Length is 56 in the settings default object",
+        "Default Lookback is 353 in the settings default object",
+        "Default Amplitude Threshold (normAmp min) is 0.15 in the settings default object",
+        "Any hardcoded fallback values for these three parameters in Dashboard.tsx or signal engine code are updated to match",
+        "Settings Panel displays these new defaults when a user has not previously saved custom values",
+        "DFT oscillator signal computation uses the updated defaults, resulting in more signals passing the amplitude threshold compared to the previous 0.3 value"
       ],
       "file_operations": [
         {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update the DEFAULT_SETTINGS object to set cycleLength to 56, lookback to 353, and amplitudeThreshold (or normAmp min) to 0.15. Ensure these defaults are used when no user-saved settings exist in localStorage."
+        },
+        {
           "path": "frontend/src/pages/Dashboard.tsx",
           "operation": "modify",
-          "description": "Fix the Twelve Data API integration for XAUUSD price fetching: (1) Correct the symbol parameter to 'XAU/USD' (or the exact format Twelve Data requires for spot gold) in the API request URL, (2) Remove any fallback mock data, hardcoded values, or stale cache logic that overrides live API responses, (3) Add proper error state handling to display an explicit error message when the API call fails rather than showing incorrect cached values, (4) Ensure the live price displayed in the dashboard reflects the current market price returned by the API, (5) Verify that only XAUUSD is targeted and other symbol logic remains unchanged"
+          "description": "Update any hardcoded fallback values for Cycle Length, Lookback, and Amplitude Threshold in the DFT oscillator computation logic to match the new defaults (56, 353, 0.15 respectively). Ensure the signal engine reads these values from settings and uses the updated amplitude threshold for signal filtering."
+        },
+        {
+          "path": "frontend/src/components/SettingsPanel.tsx",
+          "operation": "modify",
+          "description": "Verify that the SettingsPanel form fields for Cycle Length, Lookback, and Amplitude Threshold properly display and save the updated default values when reset or first loaded."
         }
       ]
     }

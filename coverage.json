@@ -1,7 +1,7 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-25T02:52:52.357Z",
+  "generatedAt": "2026-02-25T09:16:01.205Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
@@ -11,14 +11,17 @@
     "implemented": 1,
     "items": [
       {
-        "id": "REQ-10",
-        "summary": "Fix the Twelve Data API integration in the frontend Dashboard to correctly fetch live OHLCV price data for XAUUSD only. Ensure the symbol parameter is passed as 'XAU/USD' (or the exact format Twelve Data requires for spot gold), remove any fallback mock/stale data that may override the live feed, and handle API errors gracefully by displaying an error state rather than showing incorrect cached values. The displayed gold price must reflect the current live market price returned by the API.",
+        "id": "REQ-11",
+        "summary": "Update the default EA parameter values in the Settings Panel and any hardcoded references in the DFT oscillator/signal engine logic: set Cycle Length to 56, Lookback to 353, and Amplitude Threshold (normAmp min) to 0.15. These defaults must apply both to the initial settings state in the frontend (useQueries.ts DEFAULT_SETTINGS or equivalent) and to any signal computation logic in Dashboard.tsx that reads these values.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/pages/Dashboard.tsx"
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/Dashboard.tsx",
+          "frontend/src/components/SettingsPanel.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/pages/Dashboard.tsx"
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/SettingsPanel.tsx"
         ]
       }
     ]
@@ -28,15 +31,8 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/components/CandlestickChart.tsx",
-    "frontend/src/components/DrawdownMonitor.tsx",
-    "frontend/src/components/PositionCard.tsx",
-    "frontend/src/components/PositionTracker.tsx",
     "frontend/src/components/SettingsPanel.tsx",
-    "frontend/src/components/SignalLogTable.tsx",
-    "frontend/src/components/ZoneIndicator.tsx",
     "frontend/src/hooks/useQueries.ts",
-    "frontend/src/pages/Dashboard.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

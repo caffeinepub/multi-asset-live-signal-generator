@@ -1,6 +1,6 @@
 {
   "frontend/src/App.tsx": "Root app component with dark theme, authentication gate (shows AccessDeniedScreen when unauthenticated), profile setup modal, and Dashboard as the sole main view.",
-  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations plus client-side 369 oscillator computation (DFT-based phase/amplitude), live OHLCV fetching from Twelve Data API with correct XAU/USD symbol format, no synthetic fallback data (throws structured OHLCVError instead), and EMA/ATR computation utilities.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations plus client-side 369 oscillator computation (DFT-based phase/amplitude), live OHLCV fetching from Twelve Data API, and EMA/ATR computation utilities; DEFAULT_SETTINGS updated to cycleLength=56, lookback=353, amplitudeThreshold=0.15.",
   "frontend/src/components/Header.tsx": "Pure 369 Dashboard header with logo, zone legend badges (3/6/9), and authentication button with login/logout state management.",
   "frontend/src/components/Footer.tsx": "Footer with dynamic year, caffeine.ai attribution with UTM tracking, and trading disclaimer.",
   "frontend/src/components/ProfileSetupModal.tsx": "First-time user profile setup modal updated with Pure 369 Dashboard branding.",
@@ -22,5 +22,5 @@
   "frontend/src/components/PositionTracker.tsx": "Scrollable panel listing all open positions with live price, total PnL summary, and drawdown indicator; updated props to `livePrice`/`totalPnL`/`drawdownPct` and uses `PositionState` type.",
   "frontend/src/components/SignalLogTable.tsx": "Scrollable signal log table showing BUY/SELL/EXIT events with timestamp, symbol, direction badge, phase, normAmp, zone, and price; updated to use `SignalLogEntry` type with `entries` prop and string zone/direction keys.",
   "frontend/src/components/DrawdownMonitor.tsx": "Equity curve panel with stats (current balance, peak equity, drawdown %), a progress gauge, and a Recharts line chart; updated to use `EquityPoint.equity` field and accept `balance`/`peakEquity`/`drawdownPct` props matching the Dashboard.",
-  "frontend/src/components/SettingsPanel.tsx": "Settings form for all EA parameters (oscillator, timeframe, trade, risk) with API key input field, watchlist manager, and save/reset actions; field names updated to match the current `DashboardSettings` interface."
+  "frontend/src/components/SettingsPanel.tsx": "Settings form for all EA parameters (oscillator, timeframe, trade, risk) with API key input, watchlist manager, and save/reset actions; hint text updated to reflect new defaults (Cycle Length 56, Lookback 353, Amplitude Threshold 0.15)."
 }
